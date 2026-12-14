@@ -24,3 +24,7 @@ models:
   - shodan/shodan.ts
 workflows:
   - shodan-av-recon.yaml
+
+# Resolve models, workflows and skills relative to this manifest (repo-root layout).
+paths:
+  base: manifest
