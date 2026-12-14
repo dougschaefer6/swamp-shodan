@@ -1,0 +1,26 @@
+manifestVersion: 1
+name: "@dougschaefer/shodan"
+version: "2026.12.14.2"
+description: "Query the Shodan internet-wide scan database to find and profile internet-exposed devices. Single API key resolved from vault. Read the account plan and remaining credits, run searches that return trimmed device records (IP, org, product, location, open port, CVEs) with facet rollups, count results without spending query credits, pull the full banner history for one IP, do keyless InternetDB lookups (ports, CPEs, tags, CVEs), request on-demand scans of IPs you own (dry-run by default), and poll their status with a capped, truncation-flagged scan listing. Free query validation (tokens, facet and filter lists), DNS resolve/reverse and domain lookups, and Shodan Monitor network alerts with dry-run-by-default writes. Built for AV/IoT exposure recon."
+license: MIT
+repository: https://github.com/dougschaefer6/swamp-shodan
+additionalFiles:
+  - README.md
+  - LICENSE.txt
+labels:
+  - shodan
+  - osint
+  - attack-surface
+  - exposure
+  - reconnaissance
+  - iot
+  - av
+  - security
+  - rest
+  - dns
+  - monitoring
+  - workflow
+models:
+  - shodan/shodan.ts
+workflows:
+  - shodan-av-recon.yaml
