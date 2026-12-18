@@ -1,9 +1,9 @@
 # @dougschaefer/shodan
 
 A [swamp](https://github.com/swamp-club/swamp) model for the
-[Shodan](https://www.shodan.io) internet-wide scan database. Find and profile
-internet-exposed devices — built for auditing the AV/IoT attack surface, but
-useful for any exposure reconnaissance.
+[Shodan](https://www.shodan.io) internet-wide scan database. It finds and
+profiles internet-exposed devices, and while I built it for auditing the AV/IoT
+attack surface, it works for any exposure reconnaissance.
 
 Every read method is **passive OSINT**: it queries Shodan's existing index and
 never connects to, logs into, or exploits a third-party device. The one active
@@ -14,14 +14,16 @@ dry-run.
 
 ## Installation
 
+The model and its bundled workflow install together from the swamp registry.
+
 ```bash
 swamp extension pull @dougschaefer/shodan
 ```
 
 ## Authentication
 
-One Shodan API key, resolved from vault and passed as a global argument. Store
-it first (piped from stdin so it never lands in shell history):
+The model needs one Shodan API key, resolved from a vault and passed as a global
+argument. Store it first, piped from stdin so it never lands in shell history:
 
 ```bash
 pbpaste | swamp vault put my-vault shodan-api-key      # macOS
@@ -38,6 +40,12 @@ swamp model create @dougschaefer/shodan shodan \
 ```
 
 ## Methods
+
+The methods fall into Shodan's search and host lookups, the on-demand scan
+pair, query and DNS utilities, and the Shodan Monitor alert reads and writes.
+The cost column matters because `search`, `dnsDomain` and `requestScan` spend
+credits while most of the rest are free, and every method that changes
+something on the account is marked as a dry-run-by-default write.
 
 | Method                | Cost                         | Purpose                                                         |
 | --------------------- | ---------------------------- | --------------------------------------------------------------- |
@@ -156,6 +164,10 @@ Notifications only fire for enabled triggers.
 
 ## Examples
 
+These runs assume an instance named `shodan` created as shown above, and they
+start with the free methods so you can confirm the key and size a query before
+spending credits.
+
 ```bash
 # Confirm the key works and see your credits
 swamp model method run shodan accountInfo
@@ -204,10 +216,11 @@ swamp workflow run @dougschaefer/shodan-av-recon \
 
 ## Responsible use
 
-Querying Shodan is legal passive reconnaissance. Displaying results is fine — it
-is public data. Do **not** use the results to connect to or test devices you do
+Querying Shodan is legal passive reconnaissance, and displaying results is fine
+because it is public data. Do **not** use the results to connect to or test devices you do
 not own or have written authorization to assess. Use `requestScan` only against
-your own address space.
+your own address space, and plan the request first so the dry run shows exactly
+what would be sent:
 
 ```bash
 # Plan an on-demand scan of your own address (dry-run: no credits spent)
@@ -216,4 +229,4 @@ swamp model method run shodan requestScan --input 'ips=192.0.2.4'
 
 ## License
 
-MIT — see [LICENSE.txt](./LICENSE.txt).
+MIT. See [LICENSE.txt](./LICENSE.txt).
